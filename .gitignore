@@ -1,2 +1,6 @@
 .claude/settings.local.json
 .claude/plans/
+
+# brand-audit raw HTML (45MB; re-crawl with scripts/crawl.py)
+claude-sessions/*/_raw/pages/*.html
+claude-sessions/*/_raw/home.html
