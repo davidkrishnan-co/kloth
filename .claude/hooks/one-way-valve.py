@@ -14,6 +14,11 @@ Allowed write locations (everything else is denied):
 File tools (Write, Edit, NotebookEdit) are checked exactly. Bash commands are
 checked best-effort: redirects, tee, cp/mv/rsync/ln/install targets, and git
 remote changes or pushes to anything other than this repo's origin.
+
+GitHub is limited to this one repository (ALLOWED_REPO): git/gh commands and
+GitHub URLs in Bash, GitHub MCP tools and WebFetch of GitHub URLs that name any
+other repository are denied, as are GitHub searches not scoped to this repo.
+The rest of the network is not restricted.
 """
 import json
 import os
@@ -39,6 +44,44 @@ def real(p: str) -> str:
 
 def inside(path: str, root: str) -> bool:
     return path == root or path.startswith(root.rstrip("/") + "/")
+
+
+ALLOWED_REPO = "davidkrishnan-co/kloth"
+
+# owner/repo references to GitHub in free text (commands, URLs, queries).
+GITHUB_REPO_PATTERNS = [
+    r"(?:github\.com|githubusercontent\.com)[/:]([\w.-]+)/([\w.-]+)",
+    r"api\.github\.com/repos/([\w.-]+)/([\w.-]+)",
+    r"\brepos/([\w.-]+)/([\w.-]+)",                      # gh api repos/o/r
+    r"(?:--repo[= ]|-R[= ]?)\s*([\w.-]+)/([\w.-]+)",     # gh --repo o/r
+    r"\bgh\s+repo\s+\w+\s+([\w.-]+)/([\w.-]+)",          # gh repo clone o/r
+    r"\brepo:([\w.-]+)/([\w.-]+)",                       # search qualifier
+]
+NON_REPO_OWNERS = {"orgs", "users", "settings", "apps", "login", "features",
+                   "marketplace", "topics", "search", "notifications", "about"}
+
+
+def foreign_repos(text: str):
+    found = set()
+    for pat in GITHUB_REPO_PATTERNS:
+        for owner, name in re.findall(pat, text):
+            name = re.sub(r"\.git$", "", name.rstrip("."))
+            if owner.lower() in NON_REPO_OWNERS:
+                continue
+            if f"{owner}/{name}".lower() != ALLOWED_REPO:
+                found.add(f"{owner}/{name}")
+    return sorted(found)
+
+
+def check_github_text(text: str) -> None:
+    others = foreign_repos(text)
+    if others:
+        deny(f"GitHub access is limited to {ALLOWED_REPO}; this touches "
+             + ", ".join(others) + ".")
+    # Unscoped GitHub searches reach every repo the account can see.
+    if re.search(r"\bsearch/(code|commits|issues|repositories)\b", text) and \
+            f"repo:{ALLOWED_REPO}" not in text.lower():
+        deny(f"GitHub searches must be scoped with repo:{ALLOWED_REPO}.")
 
 
 payload = json.load(sys.stdin)
@@ -68,8 +111,25 @@ if tool in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
              "Keep all kloth outputs inside the repo (e.g. claude-sessions/).")
     sys.exit(0)
 
+if tool.startswith("mcp__github__"):
+    owner, name = tool_input.get("owner"), tool_input.get("repo")
+    if owner and name and f"{owner}/{name}".lower() != ALLOWED_REPO:
+        deny(f"GitHub access is limited to {ALLOWED_REPO}, not {owner}/{name}.")
+    if owner and not name and owner.lower() != ALLOWED_REPO.split("/")[0]:
+        deny(f"GitHub access is limited to {ALLOWED_REPO}, not owner {owner}.")
+    if "search" in tool:
+        q = str(tool_input.get("query") or tool_input.get("q") or "")
+        if f"repo:{ALLOWED_REPO}" not in q.lower():
+            deny(f"GitHub searches must be scoped with repo:{ALLOWED_REPO}.")
+    sys.exit(0)
+
+if tool == "WebFetch":
+    check_github_text(str(tool_input.get("url", "")))
+    sys.exit(0)
+
 if tool == "Bash":
     cmd = tool_input.get("command", "")
+    check_github_text(cmd)
 
     # Git: no new remotes, no pushes anywhere but origin.
     if re.search(r"\bgit\b[^;&|]*\bremote\s+(add|set-url)\b", cmd):
@@ -83,6 +143,8 @@ if tool == "Bash":
     # as shell syntax.
     cmd = re.sub(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2\s*(?=\n|$)",
                  lambda m: m.group(0).split("\n", 1)[0], cmd, flags=re.S)
+
+    check_github_text(cmd)
 
     # Redirects: > file, >> file (ignore fd duplication like 2>&1).
     targets = re.findall(r"(?<![<>&])>{1,2}[ \t]*([^\s;&|<>()]+)", cmd)

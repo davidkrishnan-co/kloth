@@ -15,8 +15,11 @@ Information can flow **in**; nothing flows **out**.
 - Do not save anything about kloth to user-level memory, `~/.claude/CLAUDE.md`,
   user settings, user skills, agents or commands. Project-scoped auto-memory
   for this repo is fine; it only loads in kloth sessions.
-- Do not message, start or steer other Claude sessions, and do not attach or
-  push to any other repository. Push only to this repo's `origin`.
+- Do not message, start or steer other Claude sessions.
+- GitHub is limited to `davidkrishnan-co/kloth`. Do not clone, read, search,
+  attach or push to any other GitHub repository; scope every GitHub search
+  with `repo:davidkrishnan-co/kloth`. Push only to this repo's `origin`.
+  The rest of the internet is fine to read from.
 - Do not send kloth content to external services (connectors, webhooks, APIs,
   paste sites, URLs or query strings). Web requests are for fetching inputs,
   never for carrying kloth information out.
@@ -27,7 +30,8 @@ Information can flow **in**; nothing flows **out**.
 
 `.claude/settings.json` backs this up mechanically: a PreToolUse hook
 (`.claude/hooks/one-way-valve.py`) refuses writes outside the repo, new git
-remotes and pushes to anything but `origin`; deny rules block cross-session
+remotes, pushes to anything but `origin`, and any GitHub access (git, `gh`,
+GitHub tools, web fetches) that names another repository; deny rules block cross-session
 messaging, attaching other repos, and edits to user-level Claude config;
 claude.ai connectors are disabled for this project. Do not weaken these
 settings unless the user asks directly.
