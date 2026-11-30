@@ -28,12 +28,16 @@ Information can flow **in**; nothing flows **out**.
 
 ## Terminal commands for the user
 
-Whenever you give the user terminal commands to run on their Mac, step 1 is
-always launching Claude from the Kloth vault folder, before any other command:
+Only when a reply gives the user actual terminal commands to run on their Mac,
+make this the first command in that list:
 
 ```bash
 cd "/Users/davidkrishnan/Documents/Cowork Files/Kloth" && claude
 ```
+
+If a reply has no Mac terminal commands, leave it out. Don't add it as a
+reminder, a sign-off or "for later", and don't end replies with stock
+closing lines such as "What are your new updates?".
 
 ## Enforcement
 

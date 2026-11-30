@@ -35,6 +35,6 @@ Written 30 Nov 2026 at the end of the first brand-audit session.
 - Register `klothcircularity.sg` (urgent; see `Action Plan`)
 
 ## Standing rules
-- Every set of terminal commands for the user starts with
+- When a reply gives the user Mac terminal commands (and only then), the first one is
   `cd "/Users/davidkrishnan/Documents/Cowork Files/Kloth" && claude`
 - One-way valve: see `CLAUDE.md`.
