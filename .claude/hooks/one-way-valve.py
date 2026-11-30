@@ -9,7 +9,8 @@ Allowed write locations (everything else is denied):
   * this repository ($CLAUDE_PROJECT_DIR)
   * this project's own Claude Code state, keyed by the project path:
       ~/.claude/projects/<project-key>/   (project-scoped auto-memory)
-      /tmp/claude-*/<project-key>/        (session scratchpad)
+      /tmp/claude-*/<project-key>/        (session scratchpad; on macOS also
+                                           /private/tmp/... and $TMPDIR)
 
 File tools (Write, Edit, NotebookEdit) are checked exactly. Bash commands are
 checked best-effort: redirects, tee, cp/mv/rsync/ln/install targets, and git
@@ -92,7 +93,10 @@ cwd = payload.get("cwd") or os.getcwd()
 project = real(os.environ.get("CLAUDE_PROJECT_DIR") or cwd)
 key = re.sub(r"[^A-Za-z0-9]", "-", project)
 allowed_roots = [project, real(os.path.join("~/.claude/projects", key))]
-allowed_patterns = [re.compile(r"^/tmp/claude-[^/]+/" + re.escape(key) + r"(/|$)")]
+# macOS: /tmp -> /private/tmp, $TMPDIR -> /private/var/folders/<x>/<y>/T
+allowed_patterns = [re.compile(
+    r"^(?:/private)?(?:/tmp|/var/folders/[^/]+/[^/]+/T)/claude-[^/]+/"
+    + re.escape(key) + r"(/|$)")]
 
 
 def allowed(p: str) -> bool:
