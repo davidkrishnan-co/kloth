@@ -26,6 +26,15 @@ Information can flow **in**; nothing flows **out**.
 - Do not mention other projects or clients here, and do not carry kloth
   context into work for anyone else.
 
+## Terminal commands for the user
+
+Whenever you give the user terminal commands to run on their Mac, step 1 is
+always launching Claude from the Kloth vault folder, before any other command:
+
+```bash
+cd "/Users/davidkrishnan/Documents/Cowork Files/Kloth" && claude
+```
+
 ## Enforcement
 
 `.claude/settings.json` backs this up mechanically: a PreToolUse hook

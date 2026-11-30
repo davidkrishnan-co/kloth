@@ -4,3 +4,7 @@
 # brand-audit raw HTML (45MB; re-crawl with scripts/crawl.py)
 claude-sessions/*/_raw/pages/*.html
 claude-sessions/*/_raw/home.html
+
+# Raw analytics exports stay local (private account data)
+claude-sessions/*/Kloth/08 Assets/wix/
+claude-sessions/*/Kloth/08 Assets/gsc/

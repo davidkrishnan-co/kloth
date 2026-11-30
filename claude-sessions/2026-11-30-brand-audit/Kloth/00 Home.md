@@ -22,7 +22,8 @@ Website: https://www.klothcircularity.com
 ## 02 Audit (30 Nov 2026)
 - [[Audit - Technical SEO]] · [[Audit - On-page SEO]] · [[Audit - Content & Messaging]]
 - [[Audit - Brand Consistency]] · [[Audit - Accessibility & UX]] · [[Audit - Off-site Presence]]
-- Pending access: [[Audit - Search Console]] · [[Audit - Browser Profile]]
+- Data: [[Audit - Search Console]] (Aug–Nov 2026) · [[Audit - Wix Analytics]] (Nov 2026)
+- Partly done: [[Audit - Browser Profile]]
 
 ## 03 Website
 - [[Site Inventory]]: all 38 URLs with per-page notes in `03 Website/Pages/`

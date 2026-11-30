@@ -10,8 +10,9 @@ method: public web search and fetch; social platforms were mostly login-walled
 Up: [[Audit Summary]] · Channels: [[Channels & Socials]] · Market: [[Competitors]]
 
 ## Headline
-**Kloth's reputation is strong off-site, but the website doesn't benefit from it.** Third-party press (The Star, FMT, Malay Mail, Vulcan Post, The Edge, theSun, SWITCH-Asia) carries the brand for generic queries like "textile recycling Malaysia". klothcircularity.com didn't surface in the search tool's results, even for "Kloth Circularity" or "Kloth Cares".
-> Caveat: that comes from the research search tool, not a live Google results page. **Confirm with Search Console's Performance report** ([[Audit - Search Console]]) before acting on it.
+**Kloth's reputation is strong off-site, but most of that strength sits in other people's pages.** Third-party press (The Star, FMT, Malay Mail, Vulcan Post, The Edge, theSun, SWITCH-Asia) carries the brand for generic queries like "textile recycling Malaysia".
+
+> **Corrected 30 Nov with Google data from Wix ([[Audit - Wix Analytics]]):** the research search tool suggested the site didn't rank for its own name. That was wrong. Google shows **"kloth cares" at #1.2** and **"kloth bin near me" at #1.2**. Only the bare word **"kloth" is weak (#6.6)**, because it collides with unrelated "Kloth" businesses and "cloth". Generic, non-branded B2B queries are still unconfirmed; check the full query list in [[Audit - Search Console]].
 
 ## Press found (with links)
 | Outlet | Year | Link |

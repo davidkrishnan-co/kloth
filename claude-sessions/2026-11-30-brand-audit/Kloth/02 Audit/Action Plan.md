@@ -20,6 +20,10 @@ Effort: S = under 1 hour · M = a day · L = a week or more. Owner to be assigne
 - [ ] Remove `"` from product descriptions (fixes the schema) · S · T4
 - [ ] Rewrite the returns policy as one consistent rule · S · [[Shop Overview|S3]]
 - [ ] Decide the official spelling of the co-founder's name and Adelyn's title · S · C8/C9
+- [ ] **Turn on Wix click tracking and session recordings**; set up goals for form submits, WhatsApp/email clicks and bin-adoption enquiries · S · [[Audit - Wix Analytics]]
+- [ ] **301 the 8 dead URLs** that still get search traffic (saree passport cover, tumbler bag, `/kloth-cares`, 4 old Penang slugs, 1 old OCBC slug) · S · [[Audit - Search Console]]
+- [ ] Rewrite titles and descriptions for the **highest-impression, lowest-CTR pages first**: /recycling, /about-2, the Penang and Perak posts, /recyclingprocess · S
+- [ ] **Add a B2B banner and section to /bin-map and /recyclableitems** (about 65% of all traffic): "Got uniforms or branded stock? → Special Care Recycling", "Host a Kloth Cares bin", "Corporate gifts from upcycled fabric" · S
 
 ## Next (this month): get found
 - [ ] Write titles, meta descriptions and H1s for all core pages (copy is ready in [[Audit - On-page SEO]]) · M
@@ -31,7 +35,13 @@ Effort: S = under 1 hour · M = a day · L = a week or more. Owner to be assigne
 - [ ] Awards & Press page with links to coverage; ask outlets to link back · M · [[Audit - Off-site Presence]]
 - [ ] Publish an APEC 2026 BCG Award news post · S
 - [ ] WhatsApp Business click-to-chat on /contact and service pages · S
-- [ ] Complete [[Audit - Search Console]] and [[Audit - Browser Profile]] · M
+- [ ] Complete [[Audit - Search Console]] and [[Audit - Browser Profile]]; pull Wix's **AI Visibility Overview** · M
+- [ ] Make /bin-map work better for its 3,600 monthly visitors: load the postcode search first, add a list view and "use my location", and put the accepted-items summary on the same page · M
+- [ ] **Bahasa Melayu bin pages** (`/ms/bin-map`, `/ms/recyclableitems`); 22 Malay queries already reach the site · M
+- [ ] "Recycling vs donating" section on /bin-map, for the 2.8K impressions of donation-intent searches · S
+- [ ] Per-state and per-host bin content (Penang, Johor Bahru; "at Shell", "at AEON") · M
+- [ ] /singapore page with SG bin locations (SG average position 8.4) · M
+- [ ] AI answer hygiene: once the facts are fixed, ask ChatGPT, Gemini and Perplexity "What is Kloth Circularity?" monthly and log the answers in `07 Inbox` · S
 - [ ] Merge or retire the duplicate Singapore Facebook page; update the address on WikiImpact and other directories · S
 
 ## Later (quarter): reposition
