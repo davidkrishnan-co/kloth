@@ -1,40 +1,40 @@
 # Kloth Circularity Anniversary (11 Dec): WhatsApp draft to Suzy & Sarah
 
+v2: Suzy and Sarah are in different places and there's little lead time.
+Each records one short selfie video on their own phone. No call, no
+shared filming session.
+
 Assumptions: 11/12 means Friday 11 December 2026. Suzy and Sarah are the
-founders on camera. Fill in the [anniversary number].
+founders on camera.
 
 ---
 
 Hi Suzy & Sarah 👋
 
-Idea for our *Circularity Anniversary on Fri 11 Dec* 🎉♻️
+Idea for our *Circularity Anniversary on Fri 11 Dec* 🎉♻️: a *"Thank you" reel from you both*. Each of you shares your favourite Kloth memory and says a quick thank-you to our followers and collaborators.
 
-Instead of one thank-you reel, I'd make it a *3-reel countdown*, all filmed in one session. Each of you tells your favourite Kloth memory, then we finish with a thank-you together.
+*Super low effort:* you each record *one selfie video on your phone*, whenever suits you. No Zoom, no script, one take is fine. I'll edit it all together 🙌
 
-*🎬 Reel 1 · Mon 7 Dec · "My favourite Kloth moment: Suzy"*
-Suzy tells her favourite memory, filmed somewhere it happened (or holding a piece that's part of it). It ends with "…but Sarah's is even better 👀" to lead into the next one.
-⏱ 20–30 sec (about 50–70 spoken words)
+*📱 What to record (about 1 min each, 10 min of your time)*
+Just answer these 3, pausing between each:
+1️⃣ "My favourite Kloth memory is…" _(about 20 sec)_
+2️⃣ "Thank you to everyone who follows / shops / swaps with us…" _(about 10 sec)_
+3️⃣ "And to our collaborators…" _(about 10 sec, name a few if you like)_
 
-*🎬 Reel 2 · Wed 9 Dec · "My favourite Kloth moment: Sarah"*
-Same format, so the two feel like a pair. Ends with "Friday, we've got something to say to you 💛"
-Caption asks followers: _"What's YOUR favourite Kloth moment? Tell us below 👇"_
-⏱ 20–30 sec
+*Quick tips:* phone upright, front camera, face a window, somewhere quiet. That's it ✨
+_Bonus (optional):_ send 2–3 photos or clips from your camera roll of that memory.
 
-*🎬 Reel 3 · Fri 11 Dec · ANNIVERSARY · "Thank you"*
-Both of you together. Short thank-you to followers, then to collaborators, with quick cuts of their faces, pieces and moments from the year. We close on a few of the best follower comments from Reel 2 on screen, plus one line on what's next.
-Tag every collaborator in the post and the stories.
-⏱ 30–45 sec (spoken thank-you under 20 sec, about 45 words; the rest is visuals and music)
-
-*Why 3 instead of 1*
-• We get 5 days of build-up rather than a single post
-• Short single-person reels get watched to the end, so they reach more people
-• The Reel 2 comments give us real community content for the big day
+*🎬 What we post*
+• *Thu 10 Dec · Teaser* (Story or short reel, ⏱ 10–15 sec). A clip of one of you starting your memory, cut off with "Tomorrow 💛". Made from the same footage, no extra filming.
+• *Fri 11 Dec · Anniversary reel* ⏱ *30–45 sec.* Your two memories cut together with your photos, then both your thank-yous back to back, ending on "Here's to another year of circularity ♻️". All collaborators tagged.
+• *Mon 7 → Fri 11 · Story countdown sticker.* I'll set it up, nothing needed from you.
 
 *📅 Timeline*
 ✅ *Approval:* Thu 3 Dec, 12pm. Thumbs up or changes here 🙏
-🎥 *Filming:* Sat 5 Dec, about 1.5 hrs for all 3 (send me your memory in a line or two before then, no script needed)
-✂️ *Edits to you:* Sun 6 Dec, 6pm
-📲 *Posting:* Mon 7, Wed 9 and Fri 11 Dec, 6pm each day
-📣 *Before Fri:* I'll message collaborators so they can reshare on the day
+🎥 *Videos to me:* Mon 7 Dec, end of day (WhatsApp or Drive)
+✂️ *Edit to you:* Wed 9 Dec, 6pm
+👍 *Your sign-off:* Thu 10 Dec, 12pm
+📲 *Posting:* Teaser Thu 10 Dec at 6pm · Anniversary reel Fri 11 Dec at 6pm
+📣 I'll let collaborators know beforehand so they can reshare on the day
 
-Happy to keep it as one reel on the 11th if you'd prefer. Just let me know by Thursday 😊
+If filming's tricky, a quick 10-min Zoom recording works as a backup. Separate phone videos look better though 😊
