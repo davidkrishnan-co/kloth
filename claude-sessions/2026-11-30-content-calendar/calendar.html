@@ -1,0 +1,370 @@
+<title>Kloth December Calendar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a fabric-swatch month grid; each post is a stitched tag coloured by content pillar, opening a detail sheet with feedback. */
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --sunk:#e8ecea; --fg:#18211e; --muted:#5b6762; --line:#d3dad6;
+  --accent:#1f6b57; --accent-fg:#ffffff;
+  --p1:#b5651d; --p2:#3559a8; --p3:#1f7a5c; --p4:#8a4fb0; --p5:#c2416b; --p6:#9a7a12;
+  --ok:#1f7a45; --warn:#a85d00; --bad:#b3261e;
+  --display:"Archivo",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121816; --surface:#1a2320; --sunk:#222d29; --fg:#e6ece9; --muted:#9aa8a2; --line:#2f3b37;
+  --accent:#5cc4a3; --accent-fg:#0d1513;
+  --p1:#e39a58; --p2:#7f9ee6; --p3:#5cc4a3; --p4:#c294e3; --p5:#ec7fa3; --p6:#d6b54a;
+  --ok:#6bcf93; --warn:#f0a94b; --bad:#f08a82; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121816; --surface:#1a2320; --sunk:#222d29; --fg:#e6ece9; --muted:#9aa8a2; --line:#2f3b37;
+  --accent:#5cc4a3; --accent-fg:#0d1513;
+  --p1:#e39a58; --p2:#7f9ee6; --p3:#5cc4a3; --p4:#c294e3; --p5:#ec7fa3; --p6:#d6b54a;
+  --ok:#6bcf93; --warn:#f0a94b; --bad:#f08a82; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4vw,40px);font-weight:800}
+h2{font-size:20px;font-weight:700}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);max-width:68ch;margin:6px 0 0}
+header{display:grid;gap:18px}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;min-width:120px}
+.stat b{font-family:var(--display);font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:5px 11px;font:500 13px var(--body);cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.chip[aria-pressed="false"]{opacity:.45}
+.chip:focus-visible,.tag:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filterbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+select{font:inherit;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--line);gap:1px}
+.dow{background:var(--sunk);font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:8px 10px}
+.day{background:var(--surface);min-height:128px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.day.out{background:var(--sunk)}
+.day.out .num{opacity:.4}
+.num{font:500 13px var(--mono);color:var(--muted);display:flex;justify-content:space-between;gap:4px}
+.num em{font-style:normal;font-size:11px;color:var(--accent);text-align:right}
+.day.today .num span{background:var(--accent);color:var(--accent-fg);border-radius:6px;padding:0 6px}
+.tag{all:unset;cursor:pointer;display:grid;gap:3px;background:color-mix(in srgb,var(--c) 12%,var(--surface));border:1px dashed color-mix(in srgb,var(--c) 70%,transparent);border-left:4px solid var(--c);border-radius:6px;padding:6px 8px;min-width:0}
+.tag:hover{background:color-mix(in srgb,var(--c) 20%,var(--surface))}
+.tag .t{font:600 13px/1.3 var(--body);overflow-wrap:anywhere}
+.tag .m{font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.tag.hero{border-style:solid;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
+.tag.dim{opacity:.25}
+.badge{font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.05em;border-radius:4px;padding:1px 5px;border:1px solid currentColor}
+.badge.approve{color:var(--ok)} .badge.change{color:var(--warn)} .badge.cut{color:var(--bad)} .badge.none{color:var(--muted);border-style:dashed}
+.badge.opt{color:var(--muted)}
+
+/* agenda (mobile) */
+.agenda{display:none;gap:10px}
+.agenda .row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:start}
+.agenda .d{font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;padding-top:6px}
+.agenda .d b{display:block;font:700 20px var(--display);color:var(--fg)}
+.weeklabel{font:600 13px var(--display);color:var(--accent);margin-top:8px}
+@media (max-width:760px){.cal{display:none}.agenda{display:grid}}
+
+/* weeks strip */
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.week{border-top:3px solid var(--accent);background:var(--surface);border-radius:0 0 10px 10px;padding:10px 12px}
+.week h3{font-size:15px}
+.week p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+
+/* formulas */
+.formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start}
+.formula h3{font-size:16px}
+.formula q{font-style:italic;color:var(--fg)}
+.formula .flow{font:400 12px/1.5 var(--mono);color:var(--muted)}
+
+/* dialog */
+dialog{border:none;padding:0;background:var(--surface);color:var(--fg);border-radius:14px;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,16,14,.5)}
+.sheet{display:grid;gap:18px;padding:22px}
+.sheet .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.close{all:unset;cursor:pointer;font:600 20px var(--body);color:var(--muted);padding:2px 8px;border-radius:6px}
+.close:hover{background:var(--sunk)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.fact{background:var(--sunk);border-radius:8px;padding:8px 10px;min-width:0}
+.fact span{display:block;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.hook{border-left:4px solid var(--c);padding:6px 0 6px 14px;font:600 18px/1.4 var(--display)}
+dl{display:grid;gap:12px;margin:0}
+dt{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+dd{margin:2px 0 0}
+.tags{font-family:var(--mono);font-size:13px;color:var(--accent);overflow-wrap:anywhere}
+.check{background:color-mix(in srgb,var(--warn) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);border-radius:8px;padding:8px 12px;font-size:13px}
+.fb{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:600 13px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:7px 12px;cursor:pointer}
+.seg button[aria-pressed="true"][data-s="approve"]{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.seg button[aria-pressed="true"][data-s="change"]{background:var(--warn);border-color:var(--warn);color:var(--surface)}
+.seg button[aria-pressed="true"][data-s="cut"]{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.seg button[aria-pressed="true"][data-s="comment"]{background:var(--fg);border-color:var(--fg);color:var(--surface)}
+textarea{font:inherit;width:100%;min-height:84px;resize:vertical;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.send{justify-self:start;font:600 14px var(--body);background:var(--accent);color:var(--accent-fg);border:none;border-radius:8px;padding:9px 16px;cursor:pointer}
+.send:disabled{opacity:.5;cursor:default}
+.note{font-size:13px;color:var(--muted)}
+.thread{display:grid;gap:8px}
+.msg{background:var(--sunk);border-radius:8px;padding:8px 12px;display:grid;gap:2px}
+.msg .who{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.msg p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.general{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px}
+footer{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.tag{transition:background .15s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">@klothcircularity · Instagram · Facebook · LinkedIn</div>
+      <h1>December 2026 content calendar</h1>
+      <p class="lede">16 posts built from the five viral posts. Click any post to see the brief and leave feedback: approve it, ask for changes, or cut it. Everyone who opens this page sees the same feedback.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="filterbar">
+      <div class="legend" id="legend" aria-label="Filter by content pillar"></div>
+      <label class="note">Brand
+        <select id="brandFilter">
+          <option value="">All brands</option>
+          <option>Kloth Circularity</option><option>Kloth Cares</option><option>Kloth Wear</option><option>Kloth Textile</option><option>Kloth Woman Up</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <section aria-label="Month view">
+    <div class="cal" id="cal"></div>
+    <div class="agenda" id="agenda"></div>
+  </section>
+
+  <section style="display:grid;gap:12px">
+    <h2>The month in five weeks</h2>
+    <div class="weeks" id="weeks"></div>
+  </section>
+
+  <section class="general" aria-labelledby="genH">
+    <h2 id="genH">Feedback on the whole plan</h2>
+    <p class="note" style="margin:0">Pillars, posting rhythm, tone, anything not tied to one post.</p>
+    <div id="genForm"></div>
+  </section>
+
+  <section style="display:grid;gap:12px">
+    <h2>The five viral formulas behind it</h2>
+    <div class="formulas" id="formulas"></div>
+  </section>
+
+  <footer>Full plan: <code>claude-sessions/2026-11-30-content-calendar/content-calendar-plan.md</code>. Impact figures are from the website (as at June / March 2026) and need checking before posting.</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="sheet" id="sheet"></div></dialog>
+
+<script>
+const PILLARS={
+  P1:{name:"Proof & Pride",c:"--p1",from:"Post 1 · Award"},
+  P2:{name:"ESG Explained",c:"--p2",from:"Post 2 · ESG news"},
+  P3:{name:"Both, Not Either",c:"--p3",from:"Post 3 · Merch"},
+  P4:{name:"Near You",c:"--p4",from:"Post 4 · Bins"},
+  P5:{name:"Letting Go, Gently",c:"--p5",from:"Post 5 · Letting go"},
+  P6:{name:"#SHEconomy Stories",c:"--p6",from:"New: Woman Up gap"}
+};
+const POSTS=[
+ {id:"d01",day:1,pillar:"P1",title:"13 years in six numbers",brands:["Kloth Circularity"],lead:"LinkedIn",recreates:"Post 1 (status + generous credit)",format:"Instagram/Facebook carousel (7 slides); LinkedIn PDF document post",hook:"Two weeks ago, APEC called circularity an economic opportunity. Here's what that looks like in numbers.",angle:"Follow up on the award with website impact numbers: kg recycled, bins, women paid fair wages, uniforms made from bottles. Final slide: “This belongs to you too.”",cta:"Follow for the 13th anniversary story on 11 Dec.",tags:"#KlothCircularity #APECBCGAward #CircularEconomy #ImpactReport #Malaysia",check:"Confirm the impact figures are current (website says as at June / March 2026)."},
+ {id:"d03",day:3,pillar:"P3",title:"Year-end gifts: thoughtful and sustainable",brands:["Kloth Wear","Kloth Woman Up"],lead:"LinkedIn / Instagram",recreates:"Post 3 (dilemma → “offers you both!”)",format:"Short caption + product flat-lay (single image or 4-image carousel)",hook:"Year-end corporate gifts often leave HR teams choosing between thoughtful and sustainable.",angle:"rPET gifts from Kloth Wear and upcycled handmade gifts from Woman Up. Include the last order date for year-end delivery.",cta:"ask@klothcircularity.com",tags:"#KlothWear #KlothWomanUp #CorporateGifts #SustainablyMade #ESG",check:"Confirm the last order date with operations."},
+ {id:"d05",day:5,pillar:"P5",title:"“It might fit again one day”",brands:["Kloth Cares"],lead:"Instagram",recreates:"Post 5 (feeling → deeper fear → reframe → bin)",format:"6-slide text carousel, or a reel with voiceover",hook:"The jeans you keep “for when I lose the weight” aren't about the jeans. We get it.",angle:"Series episode 1. The “future self” fear. Reframe: dress the body you live in now. The bin gives the jeans a second life. Optional International Volunteer Day thank-you in Stories.",cta:"📍 Find your nearest bin (link in bio)",tags:"#KlothCares #LettingGoGently #Decluttering #TextileRecycling #SustainableLiving"},
+ {id:"d07",day:7,pillar:"P2",title:"RM15M+ group? Start with your uniforms",brands:["Kloth Cares","Kloth Wear"],lead:"LinkedIn",recreates:"Post 2 (news + nuance → “How can Kloth help?”)",format:"LinkedIn text post + 5-slide carousel; Instagram carousel",hook:"2028 may feel far away, but Scope 3 data takes years to build.",angle:"December update on the proposed NSRF expansion. Three quick wins for 2027 data: track uniform volumes, recycle old uniforms with Special Care, switch to rPET.",cta:"ask@klothcircularity.com; source link in the first LinkedIn comment",tags:"#KlothCares #KlothWear #SustainabilityReporting #Scope3 #ESG",check:"Check for new SSM news; cite the source; keep the “proposed / not confirmed” disclaimer."},
+ {id:"d09",day:9,pillar:"P4",title:"Attention [state] Kloth community!",brands:["Kloth Cares"],lead:"Facebook",recreates:"Post 4 (place call-out + number + share request)",format:"Map graphic + carousel of addresses; Facebook post shared to local groups",hook:"Attention to our [Klang Valley / Johor / Perak] Kloth community! We've dropped [N] new fabric recycling locations…",angle:"If there are no new bins, use “Before the holiday clear-out, here are [N] bins in [state].” Tag the bin hosts.",cta:"Share this with a friend in [state] ;)",tags:"#KlothCares #FabricRecycling #[State] #[Town] #Sustainability",check:"Needs real bin location data."},
+ {id:"d11",day:11,pillar:"P1",hero:true,title:"13 years ago today…",brands:["Kloth Circularity"],lead:"All platforms",recreates:"Post 1 (milestone + founder quote + credit to the community)",format:"Instagram reel (archive photos 2013–2026, founders' voiceover) + carousel; LinkedIn long post from Sarah's and Suzy's personal accounts, reshared by the page",hook:"On 11 December 2013, two women started collecting other people's unwanted clothes. Today we were one of three APEC BCG Award winners.",angle:"Hero post of the month. Origin story to today. A new founder quote on the next 13 years. Thank customers, bin hosts, artisans and recyclers by name or tag.",cta:"Tell us how you first found Kloth 👇",tags:"#KlothCircularity #13YearsOfKloth #WomenLed #SocialEnterprise #CircularEconomy",check:"Needs archive photos and a new founder quote."},
+ {id:"d12",day:12,pillar:"P6",optional:true,title:"Meet the hands behind your gift",brands:["Kloth Woman Up"],lead:"Instagram",recreates:"Post 1 (people) + Post 5 (empathy)",format:"Reel, 30–45s: an artisan sewing a gift from upcycled denim",hook:"This tote was a pair of jeans last month. The woman who sewed it was out of work last year.",angle:"60+ women upskilled and USD 110k+ paid in fair wages. Gifts on sale.",cta:"Shop link in bio",tags:"#KlothWomanUp #SHEconomy #Upcycling #FairWages #WomenEmpowerment",check:"Use only with the artisan's consent and her real story."},
+ {id:"d14",day:14,pillar:"P3",title:"19 plastic bottles. 1 uniform.",brands:["Kloth Wear","Kloth Textile"],lead:"LinkedIn",recreates:"Post 3 (trade-off resolved), with proof added",format:"Carousel: bottle → flake → yarn → fabric → uniform; LinkedIn case-study post",hook:"Corporate uniforms used to force a choice: look sharp or go green.",angle:"OCBC and Pac Lease songket-inspired rPET uniforms (100,000+ bottles, 5,000+ uniforms).",cta:"Planning a 2027 uniform refresh? ask@klothcircularity.com",tags:"#KlothWear #KlothTextile #rPET #CorporateUniforms #ESG",check:"Get the clients' consent to be named and tagged."},
+ {id:"d16",day:16,pillar:"P4",title:"Can I recycle this? 8 items, answered",brands:["Kloth Cares"],lead:"Instagram / Facebook",recreates:"Post 4's “check our pinned post”, as its own post",format:"Carousel with ✅/❌ per item; re-pin as the accepted-items post",hook:"Before you drop that bag in a bin this holiday, swipe 👉",angle:"Common questions: underwear, shoes, bags, torn clothes, curtains, pillows.",cta:"Save this post; bin map link",tags:"#KlothCares #TextileRecycling #RecyclingTips #ZeroWaste #Malaysia",check:"Use the website's accepted-items list exactly."},
+ {id:"d18",day:18,pillar:"P5",title:"“It was a gift”",brands:["Kloth Cares"],lead:"Instagram",recreates:"Post 5",format:"Text carousel or reel",hook:"The hardest clothes to let go of aren't the ones we bought. They're the ones someone gave us.",angle:"Series episode 2. Guilt toward the giver. Reframe: the gift was the thought, not the object. Timed before Christmas.",cta:"📍 Nearest bin",tags:"#KlothCares #LettingGoGently #Decluttering #SustainableLiving #Christmas"},
+ {id:"d19",day:19,pillar:"P4",optional:true,title:"Where your clothes go after the bin",brands:["Kloth Cares"],lead:"Instagram reel",recreates:"Post 1 (proof) + Post 4 (utility)",format:"Reel following a bag from bin to sorting to reuse, repurpose or recycle",hook:"You dropped a bag of clothes in our bin. Here's what happened next.",angle:"Answers “does it really get recycled?” Mention TÜV SÜD Responsible Recycling Mark Gold as proof.",cta:"Follow and share",tags:"#KlothCares #BehindTheScenes #TextileRecycling #CircularEconomy #Transparency"},
+ {id:"d21",day:21,pillar:"P6",title:"Last call: gifts with a story",brands:["Kloth Woman Up"],lead:"Instagram",recreates:"Post 3 (both) + Post 1 (people)",format:"4-product carousel; each slide names the material and how it was made",hook:"Every gift has a story. These have two: the fabric's, and the woman's who sewed it.",angle:"Last call for consumer gifts (online shop) and team appreciation tokens.",cta:"Shop link in bio / ask@klothcircularity.com for bulk orders",tags:"#KlothWomanUp #SHEconomy #ChristmasGifts #Upcycled #ShopSmall",check:"Confirm delivery cut-off dates."},
+ {id:"d24",day:24,pillar:"P1",title:"Merry Christmas",brands:["Kloth Circularity"],lead:"Instagram / Facebook",recreates:"Post 1 (community warmth)",format:"Single warm image (team, artisans, or a tree made from fabric offcuts) + short caption",hook:"From our sorting floor and sewing tables to your home: Merry Christmas.",angle:"Gratitude, not selling.",cta:"Warm wishes only",tags:"#KlothCircularity #MerryChristmas #CircularChristmas"},
+ {id:"d26",day:26,pillar:"P5",title:"New clothes in. Old clothes… where?",brands:["Kloth Cares"],lead:"Instagram / Facebook",recreates:"Post 5 (emotion) + Post 4 (share request)",format:"Reel: wardrobe with new gifts, old items folded into a bag, dropped at a bin",hook:"One in, one out. The kindest holiday habit for your wardrobe.",angle:"Boxing Day clear-out, plus a reminder about outgrown school uniforms before the new term.",cta:"Tag the friend who needs to clear their wardrobe 👇 + bin map",tags:"#KlothCares #OneInOneOut #Decluttering #FabricRecycling #NewYearNewSpace",check:"Confirm 2027 school term dates."},
+ {id:"d28",day:28,pillar:"P1",title:"Our 2026 in one post",brands:["Kloth Circularity"],lead:"LinkedIn",recreates:"Post 1 (credit and gratitude)",format:"Carousel, one slide per highlight; LinkedIn post from the founders",hook:"2026 was the year circularity got a seat at APEC's table. Here's everyone who pulled up a chair.",angle:"APEC award, new bins, case studies, workshops, Woman Up milestones. Tag partners (with permission), media and bin hosts.",cta:"Which moment was your favourite?",tags:"#KlothCircularity #YearInReview #2026 #CircularEconomy #ThankYou",check:"Permission from every partner tagged."},
+ {id:"d30",day:30,pillar:"P2",title:"A 2027 resolution for your business",brands:["Kloth Cares","Kloth Wear","Kloth Woman Up"],lead:"LinkedIn",recreates:"Post 2 (ESG reason) + Post 3 (short pain → solution)",format:"LinkedIn text + 4-slide carousel: Recycle → Replace → Re-gift → Re-educate",hook:"Most companies' 2027 ESG plans forget the clothes their staff wear every day.",angle:"A four-step circular uniform programme for 2027. Open January bookings for workshops.",cta:"ask@klothcircularity.com, “book a 15-minute chat”",tags:"#KlothCares #KlothWear #KlothWomanUp #ESG #NewYearResolution"}
+];
+const WEEKS=[
+ {n:"Week 1 · Momentum",d:"1–6 Dec",t:"Build on the APEC award; open year-end gifting.",days:[1,7]},
+ {n:"Week 2 · Anniversary",d:"7–13 Dec",t:"13 years; ESG planning for 2027; local access.",days:[7,14]},
+ {n:"Week 3 · Make & Remake",d:"14–20 Dec",t:"How things are made, case studies, clearing up myths.",days:[14,21]},
+ {n:"Week 4 · Festive",d:"21–27 Dec",t:"Gifts with a story, Christmas, the post-holiday clear-out.",days:[21,28]},
+ {n:"Week 5 · Look back, look ahead",d:"28–31 Dec",t:"Year in review and a 2027 pitch for businesses.",days:[28,32]}
+];
+const FORMULAS=[
+ {p:"P1",h:"Award",q:"We are honoured to be named one of the three winners…",flow:"Announce → what it recognises → founder quote → thank & tag → shared future"},
+ {p:"P2",h:"ESG news",q:"Malaysia is considering expanding sustainability reporting… but…",flow:"News → today's rule → proposed change → “How can Kloth help?” → email → source"},
+ {p:"P3",h:"Event merch",q:"…leaving procurement teams with the choice… quality or sustainability.",flow:"Job-title pain → “offers you both!” → email or link"},
+ {p:"P4",h:"Penang bins",q:"Attention to our Penang Kloth community!",flow:"Place → number → towns → accepted items → “share with a friend”"},
+ {p:"P5",h:"Letting go",q:"We don't actually fear the clothes leaving. We fear what it says about us.",flow:"Feeling → deeper fear → reframe → bin as guilt-free answer"}
+];
+const STATUS={approve:"Approved",change:"Changes",cut:"Cut",comment:"Comment"};
+const $=s=>document.querySelector(s);
+const el=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="style")e.setAttribute("style",v);else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v)}for(const k of kids.flat()){if(k==null)continue;e.append(k.nodeType?k:document.createTextNode(String(k)))}return e};
+const DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const dowOf=d=>DOW[(new Date(Date.UTC(2026,11,d)).getUTCDay()+6)%7];
+
+let activePillars=new Set(Object.keys(PILLARS)), brandFilter="";
+let feedback=[]; // {id, post, status, note, by, at}
+let db=null, user=null, myId=null, names={};
+let openPost=null, dbChecked=false;
+
+function latestStatus(pid){
+  const f=feedback.filter(x=>x.post===pid&&x.status&&x.status!=="comment").sort((a,b)=>b.at-a.at);
+  return f[0]?.status||null;
+}
+function visible(p){return activePillars.has(p.pillar)&&(!brandFilter||p.brands.includes(brandFilter))}
+function badge(pid){
+  const s=latestStatus(pid);const n=feedback.filter(x=>x.post===pid).length;
+  const b=el("span",{class:"badge "+(s||"none")},s?STATUS[s]:"No feedback");
+  return n?[b,el("span",{},"💬 "+n)]:[b];
+}
+function tagFor(p){
+  return el("button",{class:"tag"+(p.hero?" hero":"")+(visible(p)?"":" dim"),style:"--c:var("+PILLARS[p.pillar].c+")",onclick:()=>openSheet(p.id),"aria-label":p.title+", "+p.day+" December"},
+    el("span",{class:"t"},(p.hero?"⭐ ":"")+p.title),
+    el("span",{class:"m"},p.brands.join(" + ").replace(/Kloth /g,""),p.optional?el("span",{class:"badge opt"},"Optional"):null,...badge(p.id)));
+}
+function renderStats(){
+  const s=$("#stats");s.replaceChildren();
+  const counts={approve:0,change:0,cut:0};POSTS.forEach(p=>{const st=latestStatus(p.id);if(st)counts[st]++});
+  const items=[["16","posts, 3–4 a week"],["11 Dec","13th anniversary (hero post)"],[String(counts.approve),"approved"],[String(counts.change),"need changes"],[String(16-counts.approve-counts.change-counts.cut),"waiting for feedback"]];
+  items.forEach(([b,t])=>s.append(el("div",{class:"stat"},el("b",{},b),el("span",{},t))));
+}
+function renderLegend(){
+  const l=$("#legend");l.replaceChildren();
+  Object.entries(PILLARS).forEach(([k,v])=>l.append(el("button",{class:"chip","aria-pressed":String(activePillars.has(k)),style:"--c:var("+v.c+")",title:"From "+v.from,onclick:()=>{activePillars.has(k)?activePillars.delete(k):activePillars.add(k);if(!activePillars.size)Object.keys(PILLARS).forEach(x=>activePillars.add(x));render()}},el("i"),k+" "+v.name)));
+}
+function renderCal(){
+  const c=$("#cal");c.replaceChildren();
+  DOW.forEach(d=>c.append(el("div",{class:"dow"},d)));
+  const startPad=(new Date(Date.UTC(2026,11,1)).getUTCDay()+6)%7; // Tue → 1
+  const prevLast=30;
+  for(let i=startPad;i>0;i--)c.append(el("div",{class:"day out"},el("div",{class:"num"},el("span",{},"Nov "+(prevLast-i+1)))));
+  const today=new Date();const isToday=d=>today.getFullYear()===2026&&today.getMonth()===11&&today.getDate()===d;
+  const special={5:"Volunteer Day",11:"Kloth turns 13",25:"Christmas",31:"New Year's Eve"};
+  for(let d=1;d<=31;d++){
+    const cell=el("div",{class:"day"+(isToday(d)?" today":"")},el("div",{class:"num"},el("span",{},d),special[d]?el("em",{},special[d]):null));
+    POSTS.filter(p=>p.day===d).forEach(p=>cell.append(tagFor(p)));
+    c.append(cell);
+  }
+  const total=startPad+31;const tail=(7-total%7)%7;
+  for(let i=1;i<=tail;i++)c.append(el("div",{class:"day out"},el("div",{class:"num"},el("span",{},"Jan "+i))));
+}
+function renderAgenda(){
+  const a=$("#agenda");a.replaceChildren();
+  WEEKS.forEach(w=>{
+    const ps=POSTS.filter(p=>p.day>=w.days[0]&&p.day<w.days[1]);
+    a.append(el("div",{class:"weeklabel"},w.n+" · "+w.d));
+    ps.forEach(p=>a.append(el("div",{class:"row"},el("div",{class:"d"},dowOf(p.day),el("b",{},p.day)),tagFor(p))));
+  });
+}
+function renderWeeks(){
+  const w=$("#weeks");w.replaceChildren();
+  WEEKS.forEach(x=>{const n=POSTS.filter(p=>p.day>=x.days[0]&&p.day<x.days[1]).length;
+    w.append(el("div",{class:"week"},el("div",{class:"eyebrow"},x.d+" · "+n+" posts"),el("h3",{},x.n.split(" · ")[1]),el("p",{},x.t)))});
+}
+function renderFormulas(){
+  const f=$("#formulas");f.replaceChildren();
+  FORMULAS.forEach(x=>f.append(el("div",{class:"formula",style:"border-top:4px solid var("+PILLARS[x.p].c+")"},el("div",{class:"eyebrow"},x.p+" · "+PILLARS[x.p].name),el("h3",{},x.h),el("q",{},x.q),el("div",{class:"flow"},x.flow))));
+}
+function who(id){return id===myId?"You":(names[id]||"Someone")}
+function fmtTime(t){try{return new Date(t).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch{return ""}}
+async function resolveNames(){
+  if(!user)return;const ids=[...new Set(feedback.map(f=>f.by).filter(Boolean))];if(!ids.length)return;
+  try{const ps=await user.profiles(ids);let changed=false;for(const id of ids){const n=ps?.[id]?.name||"";if(n&&names[id]!==n){names[id]=n;changed=true}}if(changed){render();if(openPost)renderSheetThread()}}catch{}
+}
+function feedbackForm(pid,withStatus){
+  let status=withStatus?null:"comment";
+  const wrap=el("div",{class:"fb"});
+  const seg=el("div",{class:"seg",role:"group","aria-label":"Verdict"});
+  if(withStatus){["approve","change","cut","comment"].forEach(s=>seg.append(el("button",{type:"button","data-s":s,"aria-pressed":"false",onclick:e=>{status=s;seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===e.currentTarget)));upd()}},{approve:"✓ Approve",change:"✎ Needs changes",cut:"✕ Cut it",comment:"Just a comment"}[s])))}
+  const ta=el("textarea",{id:"fb-"+pid,placeholder:withStatus?"What should change? Hook, angle, format, timing…":"Your thoughts on the overall plan…","aria-label":"Feedback note"});
+  const btn=el("button",{class:"send",type:"button",disabled:true},"Send feedback");
+  const msg=el("div",{class:"note",role:"status"});
+  const upd=()=>{btn.disabled=!db||!status||(status!=="approve"&&!ta.value.trim())};
+  ta.addEventListener("input",upd);
+  btn.addEventListener("click",async()=>{
+    if(btn.disabled)return;btn.disabled=true;msg.textContent="Saving…";
+    try{
+      await db.collection("feedback").doc().set({post:pid,status,note:ta.value.trim().slice(0,2000),by:myId||null,at:Date.now()});
+      ta.value="";msg.textContent="Saved. Claude can read this when you ask it to.";
+      if(withStatus){status=null;seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"))}
+    }catch(e){msg.textContent=e?.code==="permission_denied"||e?.code==="not_granted"?"You can view this page but can't leave feedback. Ask the owner for edit or contributor access.":"Couldn't save. Check your connection and try again."}
+    upd();
+  });
+  if(withStatus)wrap.append(seg);
+  wrap.append(ta,btn,msg);
+  if(!db)msg.textContent=dbChecked?"Sign in to claude.ai to leave feedback.":"Loading feedback…";
+  wrap._upd=upd;wrap._msg=msg;
+  return wrap;
+}
+let genForm=null;
+function renderGeneral(){
+  const g=$("#genForm");
+  if(!genForm){genForm=feedbackForm("general",false);g.append(genForm,el("div",{class:"thread",id:"genThread"}))}
+  const t=$("#genThread");t.replaceChildren();
+  feedback.filter(f=>f.post==="general").sort((a,b)=>a.at-b.at).forEach(f=>t.append(msgEl(f)));
+}
+function msgEl(f){
+  return el("div",{class:"msg"},el("div",{class:"who"},el("b",{},who(f.by)),f.status&&f.status!=="comment"?el("span",{class:"badge "+f.status},STATUS[f.status]):null,el("span",{},fmtTime(f.at))),f.note?el("p",{},f.note):null);
+}
+let sheetThread=null,sheetForm=null;
+function openSheet(pid){
+  const p=POSTS.find(x=>x.id===pid);openPost=pid;
+  const pl=PILLARS[p.pillar];const s=$("#sheet");s.replaceChildren();
+  const date=dowOf(p.day)+" "+p.day+" Dec 2026";
+  s.append(
+    el("div",{class:"top"},el("div",{},el("div",{class:"eyebrow"},date+(p.optional?" · optional":"")+(p.hero?" · hero post":"")),el("h2",{id:"dlgTitle",style:"font-size:24px;margin-top:4px"},p.title)),el("button",{class:"close",onclick:()=>$("#dlg").close(),"aria-label":"Close"},"✕")),
+    el("div",{class:"facts"},
+      el("div",{class:"fact",style:"box-shadow:inset 3px 0 0 var("+pl.c+")"},el("span",{},"Pillar"),p.pillar+" "+pl.name),
+      el("div",{class:"fact"},el("span",{},"Brand"),p.brands.join(" + ")),
+      el("div",{class:"fact"},el("span",{},"Lead platform"),p.lead),
+      el("div",{class:"fact"},el("span",{},"Recreates"),p.recreates)),
+    el("div",{class:"hook",style:"--c:var("+pl.c+")"},"“"+p.hook+"”"),
+    el("dl",{},
+      el("div",{},el("dt",{},"Angle"),el("dd",{},p.angle)),
+      el("div",{},el("dt",{},"Format"),el("dd",{},p.format)),
+      el("div",{},el("dt",{},"Call to action"),el("dd",{},p.cta)),
+      el("div",{},el("dt",{},"Hashtags"),el("dd",{class:"tags"},p.tags))),
+    p.check?el("div",{class:"check"},el("b",{},"Before posting: "),p.check):null
+  );
+  sheetForm=feedbackForm(pid,true);sheetThread=el("div",{class:"thread"});
+  s.append(el("div",{style:"display:grid;gap:10px"},el("h3",{style:"font-size:16px"},"Your feedback"),sheetForm,sheetThread));
+  renderSheetThread();
+  const d=$("#dlg");if(!d.open){try{d.showModal()}catch{d.setAttribute("open","")}}
+}
+function renderSheetThread(){
+  if(!sheetThread||!openPost)return;sheetThread.replaceChildren();
+  feedback.filter(f=>f.post===openPost).sort((a,b)=>a.at-b.at).forEach(f=>sheetThread.append(msgEl(f)));
+}
+$("#dlg").addEventListener("close",()=>{openPost=null});
+$("#dlg").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+$("#brandFilter").addEventListener("change",e=>{brandFilter=e.target.value;render()});
+function render(){renderStats();renderLegend();renderCal();renderAgenda();renderGeneral()}
+renderWeeks();renderFormulas();render();
+
+(async()=>{
+  try{
+    const c=window.claude;if(!c?.use)throw 0;
+    [db,user]=await Promise.all([c.use("db"),c.use("user")]);
+    if(user){try{myId=await user.id()}catch{}}
+    dbChecked=true;
+    const forms=[genForm,sheetForm].filter(Boolean);
+    if(!db){forms.forEach(f=>f._msg.textContent="Sign in to claude.ai to leave feedback.");return}
+    forms.forEach(f=>{f._msg.textContent="";f._upd()});
+    const timer=setTimeout(()=>{genForm&&(genForm._msg.textContent="Feedback is taking a while to load.")},10000);
+    db.collection("feedback").onSnapshot(snap=>{
+      clearTimeout(timer);
+      feedback=snap.docs.map(d=>{const x=d.data()||{};return{id:d.id,post:String(x.post||""),status:typeof x.status==="string"&&STATUS[x.status]?x.status:null,note:typeof x.note==="string"?x.note:"",by:typeof x.by==="string"?x.by:null,at:Number(x.at)||0}});
+      if(genForm&&genForm._msg.textContent.startsWith("Feedback is taking"))genForm._msg.textContent="";
+      render();renderSheetThread();resolveNames();
+    },()=>{clearTimeout(timer);genForm&&(genForm._msg.textContent="Couldn't load feedback. Reload the page to try again.")});
+  }catch{dbChecked=true;[genForm,sheetForm].filter(Boolean).forEach(f=>f._msg.textContent="Feedback works when this page is opened on claude.ai.")}
+})();
+</script>
